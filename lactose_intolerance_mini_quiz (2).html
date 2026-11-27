@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lactose Intolerance • Group 26</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-cream: #FBF8F3;
+      --card-white: #FFFFFF;
+      --sage-pill: #E3EBE3;
+      --sage-text: #4F6D52;
+      --navy-main: #2E436E;
+      --navy-hover: #233558;
+      --powder-blue: #DCEAF7;
+      --lavender-soft: #E9E4F5;
+      --peach-soft: #F9E6DC;
+      --mint-soft: #DFF3E8;
+      --rose-soft: #FCE4E8;
+      --rose-text: #A8384B;
+      --slate-muted: #5C6B82;
+      --border-soft: #E8E4DC;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(220, 234, 247, 0.72) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(233, 228, 245, 0.68) 0%, transparent 44%),
+        radial-gradient(circle at 18% 88%, rgba(227, 235, 227, 0.72) 0%, transparent 45%),
+        radial-gradient(circle at 85% 86%, rgba(249, 230, 220, 0.65) 0%, transparent 42%);
+      color: var(--navy-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px 28px;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .main-card {
+      width: 100%;
+      max-width: 500px;
+      background: var(--card-white);
+      border-radius: 34px;
+      border: 1.5px solid var(--border-soft);
+      box-shadow: 0 20px 46px rgba(46, 67, 110, 0.08);
+      padding: 24px 24px 28px;
+      position: relative;
+    }
+
+    .top-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 16px;
+      border-bottom: 1.5px dashed #E6E1D8;
+      margin-bottom: 22px;
+    }
+
+    .pill-sage {
+      background: var(--sage-pill);
+      color: var(--sage-text);
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .pill-group {
+      background: #FFFFFF;
+      color: var(--navy-main);
+      border: 1.5px solid #E3DFD5;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .flower-badge {
+      width: 96px;
+      height: 96px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #FBF8F3 0%, #EEF4FA 100%);
+      border: 2px solid #E5E1D8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      position: relative;
+      box-shadow: 0 10px 24px rgba(46, 67, 110, 0.06);
+    }
+
+    .flower-tulip {
+      position: absolute;
+      bottom: -2px;
+      left: -4px;
+      font-size: 1.45rem;
+      transform: rotate(-12deg);
+    }
+
+    .flower-sparkle {
+      position: absolute;
+      top: -4px;
+      right: 0;
+      font-size: 1.2rem;
+    }
+
+    .cream-box {
+      background: #FBF8F3;
+      border: 1.5px solid #ECE7DD;
+      border-radius: 22px;
+      padding: 15px 18px;
+      text-align: center;
+      margin: 16px 0 20px;
+    }
+
+    .btn-navy {
+      background: var(--navy-main);
+      color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      padding: 12px 26px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #1E2E4E, 0 10px 18px rgba(46, 67, 110, 0.16);
+      transition: transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-navy:hover:not(:disabled) {
+      background: var(--navy-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-navy:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #1E2E4E;
+    }
+
+    .btn-navy:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #FBF9F5;
+      border: 2px solid #E6E1D7;
+      border-radius: 18px;
+      padding: 13px 16px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--navy-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--powder-blue);
+      border-color: #B7D1EA;
+      transform: translateY(-1px);
+    }
+
+    .option-btn.selected {
+      background: var(--lavender-soft);
+      border-color: #B9ACD9;
+    }
+
+    .option-btn.correct {
+      background: var(--mint-soft);
+      border-color: #6BBF92;
+      color: #1F5C3B;
+    }
+
+    .option-btn.wrong {
+      background: var(--rose-soft);
+      border-color: #E598A6;
+      color: var(--rose-text);
+    }
+
+    .step-dot {
+      height: 8px;
+      flex: 1;
+      border-radius: 999px;
+      background: #EAE5DC;
+      transition: background-color 0.2s ease;
+    }
+
+    .step-dot.active {
+      background: var(--navy-main);
+    }
+
+    .step-dot.done {
+      background: #77B893;
+    }
+
+    .choco-card {
+      background: linear-gradient(145deg, #FFF7EC 0%, #F7EFE6 100%);
+      border: 2px solid #EBD8C3;
+      border-radius: 24px;
+      padding: 18px;
+      margin: 14px 0 18px;
+    }
+
+    .organizer-link-btn {
+      margin-top: 14px;
+      background: transparent;
+      border: none;
+      color: #8794A8;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .organizer-link-btn:hover {
+      color: var(--navy-main);
+      background: rgba(46, 67, 110, 0.05);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 49, 78, 0.36);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 400px;
+      background: #FFFFFF;
+      border-radius: 28px;
+      border: 1.5px solid var(--border-soft);
+      box-shadow: 0 24px 50px rgba(34, 49, 78, 0.18);
+      padding: 22px;
+    }
+
+    .pin-field {
+      width: 100%;
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.35em;
+      padding: 11px 14px;
+      border: 2px solid #DCE2EC;
+      border-radius: 16px;
+      color: var(--navy-main);
+      outline: none;
+      margin: 12px 0;
+    }
+
+    .pin-field:focus {
+      border-color: var(--navy-main);
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -16px;
+      font-size: 1.2rem;
+      pointer-events: none;
+      z-index: 40;
+      animation: fallDown 2.2s linear forwards;
+    }
+
+    @keyframes fallDown {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="main-card" id="app-card">
+    <!-- Top Bar matching the pastel card header -->
+    <div class="top-header-row">
+      <span class="pill-sage">🌸 Lactose Intolerance</span>
+      <span class="pill-group">✦ Group 26</span>
+    </div>
+
+    <!-- Screen 1: Welcome -->
+    <section id="screen-welcome" class="text-center">
+      <div class="flower-badge" aria-hidden="true">
+        <span class="flower-sparkle">✨</span>
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="14" r="10" fill="#DCEAF7" />
+          <circle cx="49" cy="26" r="10" fill="#E9E4F5" />
+          <circle cx="43" cy="46" r="10" fill="#E3EBE3" />
+          <circle cx="21" cy="46" r="10" fill="#F9E6DC" />
+          <circle cx="15" cy="26" r="10" fill="#FFF3CD" />
+          <circle cx="32" cy="32" r="11" fill="#FFFFFF" stroke="#2E436E" stroke-width="2.2" />
+          <circle cx="28.5" cy="30.5" r="1.7" fill="#2E436E" />
+          <circle cx="35.5" cy="30.5" r="1.7" fill="#2E436E" />
+          <path d="M28 35C29.3 37.2 34.7 37.2 36 35" stroke="#2E436E" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+        <span class="flower-tulip">🌷</span>
+      </div>
+
+      <div class="pill-sage" style="margin-bottom: 10px;">🌼 3 Quick Questions</div>
+      <h1 class="font-display text-3xl font-bold mb-2">Lactose Intolerance Mini Quiz</h1>
+      <p class="text-sm font-semibold text-[#5C6B82] leading-relaxed px-2">
+        Simple, friendly questions from our poster. Answer all 3 to unlock a sweet treat!
+      </p>
+
+      <div class="cream-box">
+        <div class="font-display font-bold text-base text-[#2E436E]">Learn • Manage • Thrive</div>
+        <div class="text-xs font-bold text-[#5C6B82] mt-1">✦ Group 26 • Lactose Intolerance Poster ✦</div>
+      </div>
+
+      <button id="btn-start" type="button" class="btn-navy">
+        Start Quiz 🌸
+      </button>
+    </section>
+
+    <!-- Screen 2: Active Quiz -->
+    <section id="screen-quiz" class="hidden">
+      <div class="flex items-center justify-between text-xs font-extrabold text-[#5C6B82] mb-2">
+        <span id="q-counter">Question 1 of 3</span>
+        <span id="q-topic" class="pill-sage" style="padding: 4px 10px; font-size: 0.74rem;">Poster Fact</span>
+      </div>
+
+      <div class="flex gap-2 mb-5" id="q-progress">
+        <div class="step-dot active"></div>
+        <div class="step-dot"></div>
+        <div class="step-dot"></div>
+      </div>
+
+      <h2 id="q-text" class="font-display text-xl font-bold text-[#2E436E] leading-snug mb-4"></h2>
+
+      <div id="q-options" class="flex flex-col gap-2.5"></div>
+
+      <div id="q-feedback" class="hidden mt-4 rounded-2xl px-4 py-3 text-sm font-bold"></div>
+
+      <div class="mt-5 flex justify-end">
+        <button id="btn-next" type="button" class="btn-navy" disabled>
+          Next Question →
+        </button>
+      </div>
+    </section>
+
+    <!-- Screen 3: Finish / Chocolate Reward -->
+    <section id="screen-result" class="hidden text-center">
+      <div class="flower-badge" aria-hidden="true">
+        <span class="flower-sparkle">✨</span>
+        <span class="text-3xl">🍫</span>
+        <span class="flower-tulip">🌷</span>
+      </div>
+
+      <div class="pill-sage" style="margin-bottom: 10px;">💐 Poster Superstar!</div>
+      <h1 id="result-heading" class="font-display text-3xl font-bold text-[#2E436E]">You Deserve a Chocolate!</h1>
+      <p id="result-score" class="font-extrabold text-base text-[#4F6D52] mt-1">You scored 3 out of 3! ✨</p>
+
+      <div class="choco-card">
+        <div class="text-2xl mb-1">🍫🌸🍫</div>
+        <p id="result-message" class="text-sm font-bold text-[#2E436E] leading-relaxed">
+          You deserve a chocolate! Show this screen to Group 26 to enjoy your sweet treat.
+        </p>
+      </div>
+
+      <div class="cream-box" style="margin-top: 0;">
+        <div class="font-display font-bold text-base text-[#2E436E]">Learn • Manage • Thrive</div>
+        <div class="text-xs font-bold text-[#5C6B82] mt-1">✦ Group 26 • Lactose Intolerance Poster ✦</div>
+      </div>
+
+      <button id="btn-replay" type="button" class="btn-navy">
+        Play Again 🌷
+      </button>
+    </section>
+  </main>
+
+  <!-- Subtle Organizer Stats Button -->
+  <button id="btn-open-stats" type="button" class="organizer-link-btn">
+    🔒 Organizer Stats
+  </button>
+
+  <!-- Organizer Modal -->
+  <div id="stats-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="flex items-center justify-between pb-3 border-b border-dashed border-[#E6E1D8]">
+        <h3 id="modal-title" class="font-display text-lg font-bold text-[#2E436E]">Organizer Stats</h3>
+        <button id="btn-close-stats" type="button" class="w-8 h-8 rounded-full bg-[#FBF8F3] border border-[#E6E1D8] font-bold text-[#5C6B82] cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div id="pin-step" class="pt-3 text-center">
+        <label for="pin-input" class="block text-sm font-bold text-[#5C6B82]">
+          Enter Organizer PIN
+        </label>
+        <input id="pin-input" type="password" inputmode="numeric" maxlength="6" autocomplete="off" class="pin-field" />
+        <p id="pin-error" class="hidden text-xs font-bold text-[#A8384B] mb-2">
+          Incorrect PIN
+        </p>
+        <button id="btn-verify-pin" type="button" class="btn-navy w-full text-sm py-2.5">
+          Unlock
+        </button>
+      </div>
+
+      <div id="analytics-step" class="hidden pt-4">
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <div class="rounded-2xl bg-[#DCEAF7] p-3.5 text-center">
+            <div id="stat-scans" class="font-display text-2xl font-bold text-[#2E436E]">0</div>
+            <div class="text-xs font-extrabold text-[#49648A] mt-0.5">QR Scans</div>
+          </div>
+          <div class="rounded-2xl bg-[#E3EBE3] p-3.5 text-center">
+            <div id="stat-chocolates" class="font-display text-2xl font-bold text-[#2E436E]">0</div>
+            <div class="text-xs font-extrabold text-[#4F6D52] mt-0.5">Chocolates</div>
+          </div>
+        </div>
+
+        <div class="text-xs font-extrabold text-[#5C6B82] mb-2">Recent Visits</div>
+        <div id="stat-log" class="max-h-40 overflow-y-auto rounded-2xl bg-[#FBF8F3] border border-[#ECE7DD] p-2.5 text-xs font-bold text-[#2E436E] space-y-1.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Secret Organizer PIN verified locally against input
+    const ORGANIZER_PIN = "2626";
+    const STORAGE_KEY = "group26_lactose_tracker_v1";
+
+    // 12 super-easy, direct poster questions
+    const QUESTION_POOL = [
+      {
+        topic: "Basics",
+        question: "Lactose is the natural sugar found in what?",
+        options: ["Milk and dairy", "Apples and oranges", "Chicken and rice"],
+        answer: 0
+      },
+      {
+        topic: "Enzyme",
+        question: "Which enzyme helps break down lactose in the body?",
+        options: ["Lactase", "Insulin", "Amylase"],
+        answer: 0
+      },
+      {
+        topic: "What Happens",
+        question: "In lactose intolerance, the body has low or no ______ enzyme.",
+        options: ["Lactase", "Vitamin C", "Calcium"],
+        answer: 0
+      },
+      {
+        topic: "Symptoms",
+        question: "Which of these is a common symptom of lactose intolerance?",
+        options: ["Bloating or tummy cramps", "Sneezing", "Toothache"],
+        answer: 0
+      },
+      {
+        topic: "Timing",
+        question: "When do symptoms usually start after having dairy?",
+        options: ["30 minutes to 2 hours later", "3 days later", "Right when you wake up"],
+        answer: 0
+      },
+      {
+        topic: "Common Type",
+        question: "Which type of lactose intolerance is the most common worldwide?",
+        options: ["Primary (declines after infancy)", "Rare birth type only", "Only from eating candy"],
+        answer: 0
+      },
+      {
+        topic: "Dairy Choice",
+        question: "Which milk choice is friendly for people avoiding lactose?",
+        options: ["Lactose-free milk", "Skipping water all day", "Extra ice cream"],
+        answer: 0
+      },
+      {
+        topic: "Helpful Foods",
+        question: "Which dairy items are often easier to tolerate than regular milk?",
+        options: ["Yogurt and hard cheese", "Plain sugar cubes", "Raw potatoes"],
+        answer: 0
+      },
+      {
+        topic: "Portions",
+        question: "What is one simple tip mentioned on the poster?",
+        options: ["Small portions spread through the day", "Drinking a huge glass at once", "Never eating any food"],
+        answer: 0
+      },
+      {
+        topic: "Food Labels",
+        question: "Where can hidden lactose sometimes be found?",
+        options: ["Bread, sauces, and processed meats", "Fresh broccoli", "Plain water"],
+        answer: 0
+      },
+      {
+        topic: "Nutrients",
+        question: "Which two nutrients should you keep adequate when managing dairy?",
+        options: ["Calcium and Vitamin D", "Iron and Zinc", "Salt and Pepper"],
+        answer: 0
+      },
+      {
+        topic: "Poster Motto",
+        question: "What are the three words at the bottom of our poster?",
+        options: ["Learn • Manage • Thrive", "Run • Jump • Sleep", "Eat • Nap • Repeat"],
+        answer: 0
+      }
+    ];
+
+    let currentRound = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answeredCurrent = false;
+    let recordedCompletionThisRound = false;
+
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { scans: 0, chocolates: 0, logs: [] };
+        const parsed = JSON.parse(raw);
+        return {
+          scans: Number(parsed.scans) || 0,
+          chocolates: Number(parsed.chocolates) || 0,
+          logs: Array.isArray(parsed.logs) ? parsed.logs : []
+        };
+      } catch (err) {
+        return { scans: 0, chocolates: 0, logs: [] };
+      }
+    }
+
+    function saveStats(stats) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+      } catch (err) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function recordScan() {
+      const stats = loadStats();
+      stats.scans += 1;
+      const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      stats.logs.unshift(`QR Scan • ${timeStr}`);
+      stats.logs = stats.logs.slice(0, 25);
+      saveStats(stats);
+    }
+
+    function recordChocolateEarned() {
+      if (recordedCompletionThisRound) return;
+      recordedCompletionThisRound = true;
+      const stats = loadStats();
+      stats.chocolates += 1;
+      const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      stats.logs.unshift(`Chocolate Earned (${score}/3) • ${timeStr}`);
+      stats.logs = stats.logs.slice(0, 25);
+      saveStats(stats);
+    }
+
+    function renderStatsDashboard() {
+      const stats = loadStats();
+      document.getElementById("stat-scans").textContent = String(stats.scans);
+      document.getElementById("stat-chocolates").textContent = String(stats.chocolates);
+      const logEl = document.getElementById("stat-log");
+      if (!stats.logs.length) {
+        logEl.innerHTML = '<div class="text-[#5C6B82] text-center py-2">No activity yet</div>';
+        return;
+      }
+      logEl.innerHTML = stats.logs
+        .map((item) => `<div class="px-2.5 py-1.5 rounded-xl bg-white border border-[#EFEAE0]">${item}</div>`)
+        .join("");
+    }
+
+    function pickThreeQuestions() {
+      const copy = [...QUESTION_POOL];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, 3);
+    }
+
+    function showScreen(id) {
+      ["screen-welcome", "screen-quiz", "screen-result"].forEach((screenId) => {
+        document.getElementById(screenId).classList.toggle("hidden", screenId !== id);
+      });
+    }
+
+    function startNewRound() {
+      currentRound = pickThreeQuestions();
+      currentIndex = 0;
+      score = 0;
+      recordedCompletionThisRound = false;
+      showScreen("screen-quiz");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answeredCurrent = false;
+      const q = currentRound[currentIndex];
+      document.getElementById("q-counter").textContent = `Question ${currentIndex + 1} of 3`;
+      document.getElementById("q-topic").textContent = q.topic;
+      document.getElementById("q-text").textContent = q.question;
+
+      const dots = document.querySelectorAll("#q-progress .step-dot");
+      dots.forEach((dot, idx) => {
+        dot.classList.remove("active", "done");
+        if (idx < currentIndex) dot.classList.add("done");
+        else if (idx === currentIndex) dot.classList.add("active");
+      });
+
+      const feedback = document.getElementById("q-feedback");
+      feedback.classList.add("hidden");
+      feedback.textContent = "";
+
+      const nextBtn = document.getElementById("btn-next");
+      nextBtn.disabled = true;
+      nextBtn.textContent = currentIndex === 2 ? "See My Reward 🍫" : "Next Question →";
+
+      const optionsWrap = document.getElementById("q-options");
+      optionsWrap.innerHTML = "";
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.innerHTML = `<span>${optText}</span><span class="text-sm opacity-60">○</span>`;
+        btn.addEventListener("click", () => handleSelectOption(idx, btn));
+        optionsWrap.appendChild(btn);
+      });
+    }
+
+    function handleSelectOption(selectedIdx, clickedBtn) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const q = currentRound[currentIndex];
+      const allBtns = document.querySelectorAll("#q-options .option-btn");
+      const feedback = document.getElementById("q-feedback");
+
+      allBtns.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.answer) {
+          btn.classList.add("correct");
+          btn.querySelector("span:last-child").textContent = "✓";
+        }
+      });
+
+      if (selectedIdx === q.answer) {
+        score += 1;
+        feedback.className = "mt-4 rounded-2xl px-4 py-3 text-sm font-bold bg-[#DFF3E8] text-[#1F5C3B]";
+        feedback.textContent = "Spot on! Great job remembering that from the poster 🌸";
+      } else {
+        clickedBtn.classList.add("wrong");
+        clickedBtn.querySelector("span:last-child").textContent = "✕";
+        feedback.className = "mt-4 rounded-2xl px-4 py-3 text-sm font-bold bg-[#FCE4E8] text-[#A8384B]";
+        feedback.textContent = `Nice try! Correct answer: ${q.options[q.answer]}`;
+      }
+
+      document.getElementById("btn-next").disabled = false;
+    }
+
+    function spawnCelebration() {
+      const icons = ["🍫", "🌸", "✨", "🌷"];
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti-piece";
+        el.textContent = icons[i % icons.length];
+        el.style.left = `${Math.random() * 94 + 3}vw`;
+        el.style.animationDelay = `${Math.random() * 0.6}s`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2900);
+      }
+    }
+
+    function showResultScreen() {
+      showScreen("screen-result");
+      document.getElementById("result-heading").textContent = "You Deserve a Chocolate!";
+      document.getElementById("result-score").textContent = `You scored ${score} out of 3! ✨`;
+      document.getElementById("result-message").textContent =
+        "You deserve a chocolate! Show this screen to Group 26 to enjoy your sweet treat.";
+      recordChocolateEarned();
+      spawnCelebration();
+    }
+
+    // Event wiring
+    document.getElementById("btn-start").addEventListener("click", startNewRound);
+    document.getElementById("btn-replay").addEventListener("click", startNewRound);
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      if (!answeredCurrent) return;
+      if (currentIndex < 2) {
+        currentIndex += 1;
+        renderQuestion();
+      } else {
+        showResultScreen();
+      }
+    });
+
+    const modal = document.getElementById("stats-modal");
+    const pinInput = document.getElementById("pin-input");
+    const pinError = document.getElementById("pin-error");
+
+    document.getElementById("btn-open-stats").addEventListener("click", () => {
+      pinInput.value = "";
+      pinError.classList.add("hidden");
+      document.getElementById("pin-step").classList.remove("hidden");
+      document.getElementById("analytics-step").classList.add("hidden");
+      modal.classList.remove("hidden");
+      setTimeout(() => pinInput.focus(), 50);
+    });
+
+    document.getElementById("btn-close-stats").addEventListener("click", () => {
+      modal.classList.add("hidden");
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.add("hidden");
+    });
+
+    function verifyPin() {
+      if (pinInput.value.trim() === ORGANIZER_PIN) {
+        pinError.classList.add("hidden");
+        document.getElementById("pin-step").classList.add("hidden");
+        document.getElementById("analytics-step").classList.remove("hidden");
+        renderStatsDashboard();
+      } else {
+        pinError.classList.remove("hidden");
+      }
+    }
+
+    document.getElementById("btn-verify-pin").addEventListener("click", verifyPin);
+    pinInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") verifyPin();
+    });
+
+    // Record initial scan on load
+    recordScan();
+  </script>
+</body>
+</html>
